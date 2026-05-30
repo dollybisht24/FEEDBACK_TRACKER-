@@ -1,0 +1,482 @@
+{
+  "info": {
+    "_postman_id": "feedback-tracker-api",
+    "name": "Feedback Tracker API",
+    "description": "Complete API collection for Feedback Tracker application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"securePassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Register a new user account"
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"securePassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login user and get JWT token"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            },
+            "description": "Get current user profile"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feedback - CRUD",
+      "item": [
+        {
+          "name": "Create Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bug in login form\",\n  \"message\": \"The login form doesn't validate email addresses correctly. It accepts invalid emails like 'test@' or '@example.com'\",\n  \"category\": \"bug\",\n  \"rating\": 4\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/feedback",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"]
+            },
+            "description": "Create new feedback"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get all feedback with pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Feedback - With Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?category=bug&status=open&search=login&sort=latest&page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "bug",
+                  "description": "Filter by category: bug, feature-request, improvement, documentation, other"
+                },
+                {
+                  "key": "status",
+                  "value": "open",
+                  "description": "Filter by status: open, in-progress, resolved, closed"
+                },
+                {
+                  "key": "search",
+                  "value": "login",
+                  "description": "Search term to search in title and message"
+                },
+                {
+                  "key": "sort",
+                  "value": "latest",
+                  "description": "Sort by: latest, oldest, highest-rating, lowest-rating"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get feedback with advanced filtering, searching, sorting, and pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback/{{feedback_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback", "{{feedback_id}}"]
+            },
+            "description": "Get single feedback by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Feedback",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated: Bug in login form\",\n  \"message\": \"Updated message with more details\",\n  \"status\": \"in-progress\",\n  \"rating\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/feedback/{{feedback_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback", "{{feedback_id}}"]
+            },
+            "description": "Update existing feedback (only by creator or admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Feedback",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback/{{feedback_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback", "{{feedback_id}}"]
+            },
+            "description": "Delete feedback (admin only)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Feedback - Advanced",
+      "item": [
+        {
+          "name": "Get Feedback Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback/stats/summary",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback", "stats", "summary"]
+            },
+            "description": "Get feedback statistics including total count, breakdown by category and status, and average rating"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by Category - Bug",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?category=bug",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "bug"
+                }
+              ]
+            },
+            "description": "Get all bug category feedback"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by Category - Feature Request",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?category=feature-request",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "feature-request"
+                }
+              ]
+            },
+            "description": "Get all feature request category feedback"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by Status - Open",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?status=open",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "open"
+                }
+              ]
+            },
+            "description": "Get all open status feedback"
+          },
+          "response": []
+        },
+        {
+          "name": "Sort by Latest",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?sort=latest",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "latest"
+                }
+              ]
+            },
+            "description": "Get feedback sorted by latest first"
+          },
+          "response": []
+        },
+        {
+          "name": "Sort by Highest Rating",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?sort=highest-rating",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "highest-rating"
+                }
+              ]
+            },
+            "description": "Get feedback sorted by highest rating first"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/feedback?search=login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "feedback"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "login",
+                  "description": "Search term"
+                }
+              ]
+            },
+            "description": "Search feedback by title or message"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "API Health Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the API is running"
+          },
+          "response": []
+        },
+        {
+          "name": "API Documentation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api",
+              "host": ["{{base_url}}"],
+              "path": ["api"]
+            },
+            "description": "Get API documentation and available endpoints"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "JWT token from login/register - update this after authentication"
+    },
+    {
+      "key": "feedback_id",
+      "value": "",
+      "type": "string",
+      "description": "Feedback ID for testing single feedback endpoints"
+    }
+  ]
+}
