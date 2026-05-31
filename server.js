@@ -77,6 +77,18 @@ app.use('/api/auth', authRoutes);
 app.use('/api/feedback', feedbackRoutes);
 
 /**
+ * Root Endpoint
+ */
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Welcome to Feedback Tracker API',
+    version: '1.0.0',
+    info: 'Visit /api for full API documentation',
+  });
+});
+
+/**
  * API Documentation Endpoint
  */
 app.get('/api', (req, res) => {
